@@ -143,7 +143,7 @@ def _open_sim(
 
     sim_settings = bench_config.get("sim") or {}
     settle_delay_s = float(sim_settings.get("settle_delay_s", 0.0))
-    logger.info("Opening %s (%s) on the simulated bench", name, entry["type"])
+    logger.debug("Opening %s (%s) on the simulated bench", name, entry["type"])
     return SimResource(entry["type"], sim_bench, settle_delay_s=settle_delay_s)
 
 

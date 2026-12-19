@@ -1,0 +1,24 @@
+# Line regulation: sweep the input voltage at a light, fixed load and measure how much
+# the output moves. The low end of the sweep deliberately goes into dropout; the analysis
+# only fits the points above evaluate_above_vin.
+
+test: line_regulation
+bench: configs/bench_sim.yaml
+
+dut:
+  units: 5               # number of simulated units (sim backend only)
+  include_bad_unit: true # the last unit is deliberately out of spec
+
+setup:
+  psu_current_limit: 1.0 # A
+  settle_s: 0.0          # wait after each setpoint change; increase on real hardware
+
+sweep:
+  vin: {start: 3.0, stop: 6.0, step: 0.1}   # V
+  i_load: [0.01]                            # A
+
+limits:
+  vout_min: 3.25               # V, checked above evaluate_above_vin
+  vout_max: 3.35               # V
+  line_reg_max_mv_per_v: 5.0   # mV/V, magnitude of the fitted slope
+  evaluate_above_vin: 3.8      # V, ignore the dropout region
