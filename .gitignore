@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Generated results (sample run is committed)
+results/*
+!results/sample/
+!results/.gitkeep
