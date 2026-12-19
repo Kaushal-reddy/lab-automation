@@ -188,3 +188,15 @@ def test_invalid_test_config_rejected(tmp_path):
     path = write_config(tmp_path, sweep={"vin": [5.0]})  # no i_load
     with pytest.raises(ValueError, match="i_load"):
         Sequencer(path, tmp_path / "results")
+
+
+@pytest.mark.parametrize(
+    "name, n_vin, n_load",
+    [("line_regulation", 31, 1), ("load_regulation", 1, 11), ("dropout", 121, 6)],
+)
+def test_shipped_configs_load(tmp_path, name, n_vin, n_load):
+    seq = Sequencer(REPO_ROOT / "configs" / f"{name}.yaml", tmp_path / "results")
+    assert seq.test_config["test"] == name
+    assert len(seq.vin_points) == n_vin
+    assert len(seq.i_load_points) == n_load
+    assert [u.out_of_spec for u in seq.units] == [False] * 4 + [True]

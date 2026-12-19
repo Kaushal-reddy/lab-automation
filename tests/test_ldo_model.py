@@ -143,6 +143,7 @@ def test_variation_stays_within_bounds():
             assert 1.0 - rel <= ratio <= 1.0 + rel, (seed, name, ratio)
         assert params.noise_rms == nominal.noise_rms
         assert params.vin_ref == nominal.vin_ref
+        assert params.i_max == nominal.i_max
 
 
 def test_out_of_spec_unit_has_higher_output_resistance():

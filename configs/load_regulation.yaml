@@ -1,0 +1,23 @@
+# Load regulation: hold the input voltage and sweep the load current from no load to the
+# rated 0.5 A, measuring how much the output sags.
+
+test: load_regulation
+bench: configs/bench_sim.yaml
+
+dut:
+  units: 5
+  include_bad_unit: true
+
+setup:
+  psu_current_limit: 1.0   # A, above the DUT's rated output plus quiescent current
+  settle_s: 0.0
+
+sweep:
+  vin: [5.0]                                 # V
+  i_load: {start: 0.0, stop: 0.5, step: 0.05} # A
+
+limits:
+  vout_min: 3.25                 # V, at every load point
+  vout_max: 3.35                 # V
+  load_reg_max_mv_per_a: 40.0    # mV/A, magnitude of the fitted slope
+  load_reg_max_pct: 0.6          # %, output change from min to max load relative to no-load vout

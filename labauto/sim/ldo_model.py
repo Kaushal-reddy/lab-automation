@@ -28,6 +28,8 @@ MIN_OPERATING_VIN_V = 1.0
 # vout_nom is kept tight (a typical reference accuracy); a 5-10 % spread on the output
 # voltage itself would put every unit outside any sensible vout window.
 # noise_rms and vin_ref describe the bench/definition rather than the part, so they are fixed.
+# i_max is also fixed: the part is rated to 0.5 A, and a unit whose limit fell below its
+# rating would fold back inside the load-regulation sweep and fail for the wrong reason.
 VARIATION_REL = {
     "vout_nom": 0.005,
     "line_reg": 0.10,
@@ -35,7 +37,6 @@ VARIATION_REL = {
     "vdo_0": 0.10,
     "vdo_k": 0.10,
     "i_q": 0.10,
-    "i_max": 0.05,
 }
 
 # The deliberately failing unit has this many times the nominal output resistance,

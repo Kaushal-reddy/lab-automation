@@ -1,0 +1,24 @@
+# Dropout: sweep the input voltage finely through the region where the regulator runs out
+# of headroom, at several load currents. The analysis finds, for each load, the input
+# voltage where vout has fallen dropout_threshold_mv below its regulated value, and reports
+# dropout = vin - vout at that point.
+
+test: dropout
+bench: configs/bench_sim.yaml
+
+dut:
+  units: 5
+  include_bad_unit: true
+
+setup:
+  psu_current_limit: 1.0
+  settle_s: 0.0
+
+sweep:
+  vin: {start: 3.0, stop: 4.2, step: 0.01}        # V, fine steps for interpolation
+  i_load: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]          # A
+
+limits:
+  dropout_threshold_mv: 100      # mV, definition of dropout (vout this far below regulated value)
+  regulation_fit_above_vin: 3.9  # V, points used to estimate the regulated vout (must be out of dropout)
+  dropout_max_v: 0.40            # V, maximum allowed dropout at any tested load
