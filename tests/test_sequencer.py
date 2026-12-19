@@ -200,3 +200,11 @@ def test_shipped_configs_load(tmp_path, name, n_vin, n_load):
     assert len(seq.vin_points) == n_vin
     assert len(seq.i_load_points) == n_load
     assert [u.out_of_spec for u in seq.units] == [False] * 4 + [True]
+
+
+def test_sidecar_paths_relative_to_working_directory(tmp_path, monkeypatch):
+    monkeypatch.chdir(REPO_ROOT)
+    result = run_test(REPO_ROOT / "configs" / "load_regulation.yaml", tmp_path / "results")
+    meta = json.loads(result.json_path.read_text(encoding="utf-8"))
+    assert meta["test_config_path"] == "configs/load_regulation.yaml"
+    assert meta["bench_config_path"] == "configs/bench_sim.yaml"

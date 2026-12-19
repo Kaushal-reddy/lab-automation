@@ -1,0 +1,94 @@
+{
+  "test": "line_regulation",
+  "test_config_path": "configs/line_regulation.yaml",
+  "test_config": {
+    "test": "line_regulation",
+    "bench": "configs/bench_sim.yaml",
+    "dut": {
+      "units": 5,
+      "include_bad_unit": true
+    },
+    "setup": {
+      "psu_current_limit": 1.0,
+      "settle_s": 0.0
+    },
+    "sweep": {
+      "vin": {
+        "start": 3.0,
+        "stop": 6.0,
+        "step": 0.1
+      },
+      "i_load": [
+        0.01
+      ]
+    },
+    "limits": {
+      "vout_min": 3.25,
+      "vout_max": 3.35,
+      "line_reg_max_mv_per_v": 5.0,
+      "evaluate_above_vin": 3.8
+    }
+  },
+  "bench_config_path": "configs/bench_sim.yaml",
+  "bench_config": {
+    "backend": "sim",
+    "timeout_ms": 5000,
+    "sim": {
+      "settle_delay_s": 0.0
+    },
+    "instruments": {
+      "psu": {
+        "type": "power_supply",
+        "address": "TCPIP0::192.168.1.10::INSTR"
+      },
+      "dmm": {
+        "type": "dmm",
+        "address": "TCPIP0::192.168.1.11::INSTR"
+      },
+      "eload": {
+        "type": "eload",
+        "address": "TCPIP0::192.168.1.12::INSTR"
+      }
+    }
+  },
+  "backend": "sim",
+  "simulated": true,
+  "csv_file": "line_regulation_20261219_233440.csv",
+  "units": [
+    {
+      "unit_id": "unit_01",
+      "seed": 1,
+      "out_of_spec": false
+    },
+    {
+      "unit_id": "unit_02",
+      "seed": 2,
+      "out_of_spec": false
+    },
+    {
+      "unit_id": "unit_03",
+      "seed": 3,
+      "out_of_spec": false
+    },
+    {
+      "unit_id": "unit_04",
+      "seed": 4,
+      "out_of_spec": false
+    },
+    {
+      "unit_id": "unit_05",
+      "seed": 5,
+      "out_of_spec": true
+    }
+  ],
+  "instruments": {
+    "psu": "SIMCO,PSU-1000,SIM0001,1.0",
+    "dmm": "SIMCO,DMM-2000,SIM0002,1.0",
+    "eload": "SIMCO,LOAD-3000,SIM0003,1.0"
+  },
+  "instrument_errors": {},
+  "start_time": "2026-12-19T23:34:40",
+  "end_time": "2026-12-19T23:34:40",
+  "rows": 155,
+  "status": "completed"
+}

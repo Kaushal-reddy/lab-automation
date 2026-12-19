@@ -226,9 +226,9 @@ class Sequencer:
 
         metadata: dict[str, Any] = {
             "test": self.test_config["test"],
-            "test_config_path": str(self.test_config_path),
+            "test_config_path": _display_path(self.test_config_path),
             "test_config": self.test_config,
-            "bench_config_path": str(self.bench_config_path),
+            "bench_config_path": _display_path(self.bench_config_path),
             "bench_config": self.bench_config,
             "backend": self.bench_config["backend"],
             "simulated": backend.is_simulated(self.bench_config),
@@ -391,3 +391,14 @@ def _unique_path(path: Path) -> Path:
 def _write_json(path: Path, data: dict[str, Any]) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, default=str)
+
+
+def _display_path(path: Path) -> str:
+    """Path relative to the working directory if it lies below it, else absolute (POSIX style).
+
+    Keeps sidecars portable and free of user-specific directories when run from the repo.
+    """
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
