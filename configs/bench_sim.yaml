@@ -1,0 +1,27 @@
+# Bench definition: which instruments exist and how to reach them.
+#
+# backend: sim   -> instruments are simulated (labauto/sim), wired to an LDO model.
+# backend: visa  -> instruments are opened with pyvisa at the addresses below.
+#
+# To run on real hardware, set backend: visa and replace the addresses with the
+# ones shown by your VISA tool (e.g. NI MAX or `python -m visa info`).
+
+backend: sim
+
+# VISA I/O timeout in ms (visa backend only). Can be overridden per instrument.
+timeout_ms: 5000
+
+# Simulator settings (sim backend only).
+sim:
+  settle_delay_s: 0.0   # delay before each simulated measurement
+
+instruments:
+  psu:
+    type: power_supply
+    address: "TCPIP0::192.168.1.10::INSTR"   # ignored by the sim backend
+  dmm:
+    type: dmm
+    address: "TCPIP0::192.168.1.11::INSTR"
+  eload:
+    type: eload
+    address: "TCPIP0::192.168.1.12::INSTR"
