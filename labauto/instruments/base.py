@@ -8,6 +8,7 @@ which, so the same code runs on a real or simulated bench.
 from __future__ import annotations
 
 import logging
+import math
 from types import TracebackType
 from typing import Protocol
 
@@ -116,6 +117,38 @@ class Instrument:
         tb: TracebackType | None,
     ) -> None:
         self.close()
+
+
+def check_non_negative(value: float, label: str) -> float:
+    """Return `value` as a float, or raise ValueError if it is negative, NaN or infinite."""
+    value = float(value)
+    if math.isnan(value) or math.isinf(value):
+        raise ValueError(f"{label} must be a finite number, got {value}")
+    if value < 0:
+        raise ValueError(f"{label} must not be negative, got {value}")
+    return value
+
+
+def check_bool(value: bool, label: str) -> bool:
+    """Return `value`, or raise TypeError if it is not a bool.
+
+    Strict on purpose: a string such as "off" is truthy and would switch an output on.
+    """
+    if not isinstance(value, bool):
+        raise TypeError(f"{label} must be True or False, got {value!r}")
+    return value
+
+
+def format_number(value: float) -> str:
+    """Format a number in plain decimal for a SCPI command, e.g. 3.3 -> '3.3', 5.0 -> '5'.
+
+    Avoids scientific notation (Python writes 0.00001 as '1e-05'), which some
+    instruments reject. Resolution is 1e-6, which is finer than bench settings need.
+    """
+    text = f"{value:.6f}".rstrip("0").rstrip(".")
+    if text == "-0":
+        return "0"
+    return text
 
 
 def _error_code(response: str) -> int:
